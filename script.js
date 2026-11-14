@@ -12,10 +12,16 @@ const projectColors = {
     soft: "#E9E6FF",
   },
   dwellsafe: {
-    primary: "#174C3A",
-    label: "#174C3A",
-    accent: "#58A783",
-    soft: "#E5F1EA",
+    primary: "#104C38",
+    label: "#165F45",
+    accent: "#165F45",
+    soft: "#EAF3EE",
+    dark: {
+      primary: "#A6D8BA",
+      label: "#A6D8BA",
+      accent: "#75C694",
+      soft: "#253A30",
+    },
   },
   opon: {
     primary: "#9C542B",
@@ -58,25 +64,29 @@ if (
   document.documentElement.classList.add("has-section-reveals");
 }
 
-document.querySelectorAll("[data-project-color]").forEach((card) => {
-  const colors = projectColors[card.dataset.projectColor];
+function applyProjectColors(theme) {
+  document.querySelectorAll("[data-project-color]").forEach((card) => {
+    const project = projectColors[card.dataset.projectColor];
 
-  if (!colors) {
-    console.error(
-      `No project color configuration found for "${card.dataset.projectColor}".`
-    );
-    return;
-  }
+    if (!project) {
+      console.error(
+        `No project color configuration found for "${card.dataset.projectColor}".`
+      );
+      return;
+    }
 
-  card.style.setProperty("--project-primary", colors.primary);
-  card.style.setProperty("--project-label", colors.label);
-  card.style.setProperty("--project-accent", colors.accent);
-  card.style.setProperty("--project-soft", colors.soft);
-});
+    const colors = theme === "dark" && project.dark ? project.dark : project;
+    card.style.setProperty("--project-primary", colors.primary);
+    card.style.setProperty("--project-label", colors.label);
+    card.style.setProperty("--project-accent", colors.accent);
+    card.style.setProperty("--project-soft", colors.soft);
+  });
+}
 
 function applyTheme(theme) {
   const isDark = theme === "dark";
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  applyProjectColors(theme);
 
   if (themeToggle) {
     const themeIcon = themeToggle.querySelector(".theme-toggle-icon");

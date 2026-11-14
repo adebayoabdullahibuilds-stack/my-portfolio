@@ -1031,123 +1031,145 @@ p {
   text-align: right;
 }
 
-.house-card {
-  width: min(69%, 340px);
-  background: #f8f5ef;
-  box-shadow: 0 18px 35px rgb(60 43 33 / 9%);
-  transform: rotate(2deg);
-}
-
-.house-image {
-  position: relative;
-  height: 134px;
+.listing-card {
   overflow: hidden;
-  background: var(--project-soft);
+  background: #fff;
+  color: #202a25;
+  box-shadow: 0 18px 35px rgb(32 42 37 / 13%);
 }
 
-.house-image::before {
+.listing-card--main {
+  z-index: 1;
+  width: min(73%, 350px);
+  transform: rotate(1deg);
+}
+
+.listing-image {
+  position: relative;
+  height: 142px;
+  overflow: hidden;
+}
+
+.listing-image img,
+.listing-card--peek img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.listing-image::after {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 34px;
-  background: var(--project-accent);
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(16 35 25 / 70%));
   content: "";
 }
 
-.house-sun {
-  position: absolute;
-  top: 15px;
-  right: 28px;
-  width: 31px;
-  height: 31px;
-  border-radius: 50%;
-  background: #c98464;
-}
-
-.house-shape {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  width: 123px;
-  height: 72px;
-  background: #f2e9dc;
-  transform: translateX(-50%);
-}
-
-.house-shape::before {
-  position: absolute;
-  top: -32px;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-right: 62px solid transparent;
-  border-bottom: 34px solid var(--project-primary);
-  border-left: 62px solid transparent;
-  content: "";
-}
-
-.house-shape::after {
-  position: absolute;
-  right: 48px;
-  bottom: 0;
-  width: 25px;
-  height: 41px;
-  background: #a97156;
-  content: "";
-}
-
-.house-tree {
+.listing-location {
   position: absolute;
   z-index: 1;
-  bottom: 23px;
-  left: 27px;
-  width: 24px;
-  height: 52px;
-  border-radius: 50% 50% 3px 3px;
-  background: var(--project-primary);
+  bottom: 10px;
+  left: 12px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
 }
 
-.house-info {
+.listing-info {
   display: grid;
-  gap: 5px;
-  padding: 13px 15px 11px;
+  gap: 7px;
+  padding: 12px 14px 11px;
+  color: #202a25;
 }
 
-.house-info span {
-  color: #97968c;
+.listing-heading,
+.listing-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   font-family: var(--mono);
   font-size: 6px;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.house-info b {
+.listing-heading > span:first-child {
+  color: #68746d;
+}
+
+.listing-status {
+  padding: 4px 6px;
+  background: #eaf3ee;
+  color: #165f45;
+  white-space: nowrap;
+}
+
+.listing-info > b,
+.listing-card--peek b {
   font-family: var(--display);
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: -0.04em;
 }
 
-.house-info i {
-  color: #7e8078;
+.listing-rent {
+  color: #104c38;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.listing-rent i {
+  color: #68746d;
   font-size: 8px;
   font-style: normal;
+  font-weight: 400;
 }
 
-.house-check {
+.listing-foot {
+  padding: 8px 14px;
+  border-top: 1px solid #e4e9e5;
+  color: #68746d;
+  font-size: 5px;
+}
+
+.listing-card--peek {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 8%;
   display: flex;
+  width: 185px;
+  height: 69px;
   align-items: center;
-  gap: 7px;
-  padding: 9px 15px;
-  border-top: 1px solid #e8e4dc;
-  color: #5c755f;
-  font-size: 9px;
+  gap: 9px;
+  padding: 6px;
+  transform: translateX(28%);
 }
 
-.house-check span {
-  color: #777c73;
+.listing-card--peek img {
+  width: 57px;
+  flex: 0 0 57px;
+}
+
+.listing-card--peek div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.listing-card--peek div > span {
+  color: #165f45;
   font-family: var(--mono);
-  font-size: 6px;
-  letter-spacing: 0.06em;
+  font-size: 5px;
+  letter-spacing: 0.04em;
+}
+
+.listing-card--peek b {
+  font-size: 8px;
+}
+
+.visual-dwellsafe .visual-caption {
+  color: var(--project-primary);
 }
 
 .project-bottom {
@@ -1962,8 +1984,15 @@ p {
     font-size: 20px;
   }
 
-  .house-card {
+  .listing-card--main {
     width: min(76%, 320px);
+  }
+
+  .listing-card--peek {
+    top: 14px;
+    right: 6%;
+    width: 160px;
+    transform: translateX(24%);
   }
 
   .project-bottom {
