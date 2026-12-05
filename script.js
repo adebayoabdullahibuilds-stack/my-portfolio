@@ -186,3 +186,314 @@ if (menuToggle && primaryNav) {
     }
   });
 }
+
+const industryCategories = [
+  { id: "all", name: "All Industries" },
+  { id: "fintech", name: "FinTech" },
+  { id: "proptech", name: "PropTech" },
+  { id: "agritech", name: "AgriTech" },
+  { id: "enterprise", name: "Enterprise Systems" },
+  { id: "developer-tools", name: "Developer Tools" },
+  { id: "other", name: "Other" },
+];
+
+const engineeringCategories = [
+  { id: "all", name: "All Disciplines" },
+  { id: "backend", name: "Backend Engineering" },
+  { id: "frontend", name: "Frontend Engineering" },
+  { id: "fullstack", name: "Full-Stack Development" },
+  { id: "ai", name: "AI & Machine Learning" },
+  { id: "architecture", name: "System Architecture" },
+  { id: "database", name: "Database Engineering" },
+  { id: "cloud", name: "Cloud & Infrastructure" },
+  { id: "desktop", name: "Desktop Development" },
+  { id: "pwa", name: "Mobile & PWA" },
+  { id: "api", name: "API Integration" },
+  { id: "devops", name: "DevOps & Deployment" },
+];
+
+const projects = [
+  {
+    id: "viara",
+    slug: "viara",
+    name: "Viara",
+    tagline: "AI-Powered Personal Finance Assistant",
+    description: "A personal finance concept exploring savings, spending guidance and clearer money habits for young people.",
+    industry: { id: "fintech", name: "FinTech" },
+    engineering: ["fullstack", "backend", "ai", "database"],
+    technologies: ["Python", "Django", "PostgreSQL", "React", "AI / LLMs"],
+    status: "in-development",
+    featured: true,
+    links: {
+      github: "https://github.com/adebayoabdullahibuilds-stack/Viara",
+      caseStudy: "/projects/viara",
+    },
+    problem: "Young people can face irregular income, limited financial guidance and difficulty turning good intentions into consistent savings habits.",
+    solution: "Viara is being designed as a finance companion that helps users understand spending, set savings goals and receive practical AI-assisted guidance.",
+    features: ["Budget and spending concepts", "Savings goal planning", "Transaction and financial summaries", "AI-assisted financial insights"],
+    engineeringNotes: {
+      architecture: "The project is at the product and architecture exploration stage, with Django and PostgreSQL being considered for the application and data layers.",
+      frontend: "React is the planned interface technology. No public interface should be interpreted as a shipped product yet.",
+      backend: "Backend planning includes structured financial data models, transaction workflows and API boundaries.",
+      database: "PostgreSQL is identified for relational financial records and savings data.",
+      ai: "AI assistance is a planned capability for explaining financial patterns and providing educational guidance; it is not presented as a completed integration.",
+    },
+    challenges: "The main design challenge is to keep financial guidance understandable and non-judgmental without overstating automated advice.",
+    outcomes: "The project documents the problem space, requirements and technical direction. Its next stage is to implement and validate a smaller, clearly scoped MVP.",
+  },
+  {
+    id: "dwellsafe",
+    slug: "dwellsafe",
+    name: "DwellSafe",
+    tagline: "Transparent Rental Discovery",
+    description: "A rental discovery demo for Nigeria with clear listing details, location and rent filters, and transparent verification states.",
+    industry: { id: "proptech", name: "PropTech" },
+    engineering: ["fullstack", "frontend", "api"],
+    technologies: ["React", "TypeScript", "Marketplace UX"],
+    status: "mvp",
+    featured: true,
+    links: {
+      live: "https://dwellsafe.pxxl.pro/",
+      github: "https://github.com/adebayoabdullahibuilds-stack/DwellSafe.-",
+      caseStudy: "/projects/dwellsafe",
+    },
+    problem: "Rental searches can involve incomplete listings, misleading agents and uncertainty about property information.",
+    solution: "DwellSafe provides a focused interface for exploring fictional Nigerian rental listings and comparing rent, location and visible verification status.",
+    features: ["Rental listing discovery", "Location and rent filtering", "Listing comparison details", "Clear verification-status presentation"],
+    engineeringNotes: {
+      frontend: "The frontend is implemented with React and TypeScript, with responsive layouts and concise listing information.",
+      api: "The project has explored listing and verification data structures for a rental marketplace; the public demo uses sample content.",
+    },
+    challenges: "A key UX challenge is showing enough property detail for comparison while preventing verification labels from implying legal or transactional guarantees.",
+    outcomes: "The MVP demonstrates the product direction and transparent listing UX. The public demo uses fictional sample listings and is not a production property-verification service.",
+  },
+  {
+    id: "opon-imo-okoh",
+    slug: "opon-imo-okoh",
+    name: "Ọ̀pọ́n Ìmọ̀ Ọ̀kọ̀",
+    tagline: "Agricultural Intelligence for Smallholder Farmers",
+    description: "An agricultural intelligence concept for accessible, AI-assisted support in Yoruba-speaking communities.",
+    industry: { id: "agritech", name: "AgriTech" },
+    engineering: ["backend", "ai", "cloud", "api"],
+    technologies: ["Python", "FastAPI", "Firebase", "Firestore", "Google Cloud"],
+    status: "prototype",
+    featured: true,
+    links: {
+      caseStudy: "/projects/opon-imo-okoh",
+    },
+    problem: "Farmers can struggle to find timely agricultural information, identify crop problems and track basic farm activities.",
+    solution: "The project explores practical farmer and farm profiles, crop monitoring and accessible agricultural guidance, including Yoruba-language considerations.",
+    features: ["Farmer and farm profiles", "Crop activity concepts", "Pest and disease support exploration", "Accessible agricultural guidance"],
+    engineeringNotes: {
+      backend: "Python and FastAPI are being explored for the service layer and API boundaries.",
+      database: "Firebase and Firestore are being considered for application data and early iteration.",
+      cloud: "Google Cloud is part of the proposed deployment direction.",
+      ai: "AI-assisted pest and disease identification is a planned area of exploration, not a confirmed shipped feature.",
+    },
+    challenges: "The key challenge is pairing useful agricultural guidance with local context and language accessibility without presenting uncertain outputs as authoritative.",
+    outcomes: "The project is an ongoing exploration following earlier hackathon work. Its focus remains on validated farmer needs and a dependable MVP scope.",
+  },
+];
+
+const engineeringLabel = (id) =>
+  engineeringCategories.find((category) => category.id === id)?.name || id;
+
+const statusLabel = (status) =>
+  ({
+    concept: "Concept",
+    "in-development": "In Development",
+    prototype: "Prototype",
+    mvp: "MVP",
+    deployed: "Deployed",
+    production: "Production",
+  })[status] || status;
+
+function projectCard(project, featured = false) {
+  const links = [
+    project.links.live
+      ? `<a class="project-action" href="${project.links.live}" target="_blank" rel="noopener noreferrer">View Live <span aria-hidden="true">↗</span></a>`
+      : "",
+    project.links.github
+      ? `<a class="project-action project-action--github" href="${project.links.github}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>`
+      : "",
+    project.links.caseStudy
+      ? `<a class="project-action" href="${project.links.caseStudy}">Case Study <span aria-hidden="true">↗</span></a>`
+      : "",
+  ].join("");
+
+  return `
+    <article class="project-card ${featured ? "featured-project-card" : "directory-project-card"}">
+      <div class="project-card-head">
+        <span class="industry-badge">${project.industry.name}</span>
+        <span class="project-status-label">${statusLabel(project.status)}</span>
+      </div>
+      <h3>${project.name}</h3>
+      <p class="project-card-tagline">${project.tagline}</p>
+      <p class="project-card-description">${project.description}</p>
+      <div class="project-classification">
+        <span class="classification-label">Engineering</span>
+        <div class="engineering-tags">${project.engineering.map((id) => `<span>${engineeringLabel(id)}</span>`).join("")}</div>
+      </div>
+      <div class="project-stack">
+        <span class="classification-label">Stack</span>
+        <p>${project.technologies.join(" · ")}</p>
+      </div>
+      ${links ? `<div class="project-card-actions">${links}</div>` : ""}
+    </article>`;
+}
+
+function populateProjectFilters() {
+  const industryFilter = document.querySelector("#industry-filter");
+  const engineeringFilter = document.querySelector("#engineering-filter");
+  if (!industryFilter || !engineeringFilter) return;
+
+  industryFilter.innerHTML = industryCategories
+    .map((category) => `<option value="${category.id}">${category.name}</option>`)
+    .join("");
+  engineeringFilter.innerHTML = engineeringCategories
+    .map((category) => `<option value="${category.id}">${category.name}</option>`)
+    .join("");
+}
+
+function updateProjectDirectory() {
+  const search = document.querySelector("#project-search");
+  const industry = document.querySelector("#industry-filter");
+  const engineering = document.querySelector("#engineering-filter");
+  const grid = document.querySelector("#project-grid");
+  const results = document.querySelector("#project-results");
+  if (!search || !industry || !engineering || !grid || !results) return;
+
+  const query = search.value.trim().toLowerCase();
+  const filtered = projects.filter((project) => {
+    const matchesQuery =
+      !query ||
+      project.name.toLowerCase().includes(query) ||
+      project.description.toLowerCase().includes(query) ||
+      project.tagline.toLowerCase().includes(query);
+    const matchesIndustry =
+      industry.value === "all" || project.industry.id === industry.value;
+    const matchesEngineering =
+      engineering.value === "all" || project.engineering.includes(engineering.value);
+    return matchesQuery && matchesIndustry && matchesEngineering;
+  });
+
+  grid.innerHTML = filtered.length
+    ? filtered.map((project) => projectCard(project)).join("")
+    : `<div class="project-empty"><strong>No matching projects</strong><p>Try removing a filter or changing your search.</p></div>`;
+
+  const count = filtered.length;
+  results.textContent = `${count} ${count === 1 ? "project" : "projects"} found`;
+
+  const params = new URLSearchParams();
+  if (query) params.set("q", search.value.trim());
+  if (industry.value !== "all") params.set("industry", industry.value);
+  if (engineering.value !== "all") params.set("discipline", engineering.value);
+  const queryString = params.toString();
+  const nextUrl = `${window.location.pathname}${queryString ? `?${queryString}` : ""}${window.location.hash}`;
+  window.history.replaceState({}, "", nextUrl);
+}
+
+function initializeProjectDirectory() {
+  const featuredGrid = document.querySelector("#featured-project-grid");
+  if (featuredGrid) {
+    featuredGrid.innerHTML = projects
+      .filter((project) => project.featured)
+      .map((project) => projectCard(project, true))
+      .join("");
+  }
+
+  populateProjectFilters();
+  const search = document.querySelector("#project-search");
+  const industry = document.querySelector("#industry-filter");
+  const engineering = document.querySelector("#engineering-filter");
+  const clear = document.querySelector("#clear-project-filters");
+  if (!search || !industry || !engineering) return;
+
+  const params = new URLSearchParams(window.location.search);
+  search.value = params.get("q") || "";
+  industry.value = industryCategories.some((item) => item.id === params.get("industry"))
+    ? params.get("industry")
+    : "all";
+  engineering.value = engineeringCategories.some((item) => item.id === params.get("discipline"))
+    ? params.get("discipline")
+    : "all";
+
+  [search, industry, engineering].forEach((control) =>
+    control.addEventListener(control === search ? "input" : "change", updateProjectDirectory)
+  );
+  clear?.addEventListener("click", () => {
+    search.value = "";
+    industry.value = "all";
+    engineering.value = "all";
+    updateProjectDirectory();
+  });
+  updateProjectDirectory();
+}
+
+function renderCaseStudy(project) {
+  const main = document.querySelector("main");
+  if (!main) return;
+  document.title = `${project.name} — ${project.industry.name} Case Study | Adebayo Abdullahi`;
+  document.querySelector('meta[name="description"]')?.setAttribute(
+    "content",
+    `${project.description} Engineering case study for ${project.name}.`
+  );
+  const engineeringSections = [
+    ["architecture", "System Architecture"],
+    ["frontend", "Frontend Implementation"],
+    ["backend", "Backend Implementation"],
+    ["database", "Database Design"],
+    ["api", "API Architecture"],
+    ["cloud", "Cloud & Infrastructure"],
+    ["ai", "AI Integration"],
+  ]
+    .filter(([key]) => project.engineeringNotes[key])
+    .map(
+      ([key, title]) =>
+        `<section class="case-study-section"><h2>${title}</h2><p>${project.engineeringNotes[key]}</p></section>`
+    )
+    .join("");
+
+  main.innerHTML = `
+    <article class="case-study page-wrap">
+      <a class="case-study-back" href="/#work">← Back to projects</a>
+      <header class="case-study-header">
+        <p class="eyebrow">${project.industry.name}</p>
+        <h1>${project.name}</h1>
+        <p class="case-study-tagline">${project.tagline}</p>
+        <div class="case-study-meta">
+          <span><b>Status</b>${statusLabel(project.status)}</span>
+          <span><b>Engineering</b>${project.engineering.map(engineeringLabel).join(" · ")}</span>
+        </div>
+        <div class="project-card-actions">
+          ${project.links.live ? `<a class="project-action" href="${project.links.live}" target="_blank" rel="noopener noreferrer">View Live <span aria-hidden="true">↗</span></a>` : ""}
+          ${project.links.github ? `<a class="project-action project-action--github" href="${project.links.github}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>` : ""}
+        </div>
+      </header>
+      <section class="case-study-section"><h2>Project Overview</h2><p>${project.description}</p></section>
+      <section class="case-study-section"><h2>Problem Statement</h2><p>${project.problem}</p></section>
+      <section class="case-study-section"><h2>Solution</h2><p>${project.solution}</p></section>
+      <div class="case-study-engineering">${engineeringSections}</div>
+      <section class="case-study-section"><h2>Technology Stack</h2><div class="case-study-tags">${project.technologies.map((item) => `<span>${item}</span>`).join("")}</div></section>
+      <section class="case-study-section"><h2>Key Features</h2><ul>${project.features.map((feature) => `<li>${feature}</li>`).join("")}</ul></section>
+      <section class="case-study-section"><h2>Engineering Challenges &amp; Decisions</h2><p>${project.challenges}</p></section>
+      <section class="case-study-section"><h2>Outcomes &amp; Learnings</h2><p>${project.outcomes}</p></section>
+    </article>
+  `;
+  window.scrollTo({ top: 0 });
+}
+
+const pathMatch = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
+if (pathMatch) {
+  const project = projects.find((item) => item.slug === decodeURIComponent(pathMatch[1]));
+  if (project) {
+    renderCaseStudy(project);
+  } else {
+    const main = document.querySelector("main");
+    if (main) {
+      main.innerHTML = `<section class="project-empty-page page-wrap"><p class="eyebrow">404</p><h1>Project not found</h1><p>This case study does not exist.</p><a class="button button-dark" href="/#work">Back to projects</a></section>`;
+    }
+  }
+} else {
+  initializeProjectDirectory();
+}
