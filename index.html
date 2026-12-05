@@ -140,15 +140,49 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow section-index">01 — Selected work</p>
-              <h2 id="work-title">Problems worth<br>thinking through.</h2>
+              <h2 id="work-title">Building solutions<br>across industries.</h2>
             </div>
             <p class="section-aside">
-              A growing collection of product ideas, technical explorations, and
-              work in progress. Each project starts with a real-world problem.
+              Explore products and engineering projects built to solve practical
+              problems through thoughtful software design, system architecture and technology.
             </p>
           </div>
 
-          <div class="project-list">
+          <div class="featured-projects" aria-labelledby="featured-projects-title">
+            <div class="directory-heading">
+              <p class="directory-kicker">Featured work</p>
+              <h3 id="featured-projects-title">Selected projects</h3>
+            </div>
+            <div class="featured-project-grid" id="featured-project-grid"></div>
+          </div>
+
+          <div class="project-directory" aria-labelledby="directory-title">
+            <div class="directory-heading directory-heading--explore">
+              <p class="directory-kicker">Project directory</p>
+              <h3 id="directory-title">Explore all projects</h3>
+            </div>
+            <div class="project-controls">
+              <label class="project-search" for="project-search">
+                <span>Search projects</span>
+                <input id="project-search" type="search" placeholder="Search name or description" autocomplete="off">
+              </label>
+              <div class="filter-row">
+                <label for="industry-filter">
+                  <span>Industry</span>
+                  <select id="industry-filter" aria-label="Filter projects by industry"></select>
+                </label>
+                <label for="engineering-filter">
+                  <span>Engineering discipline</span>
+                  <select id="engineering-filter" aria-label="Filter projects by engineering discipline"></select>
+                </label>
+                <button class="clear-project-filters" id="clear-project-filters" type="button">Clear filters</button>
+              </div>
+            </div>
+            <p class="project-results" id="project-results" role="status" aria-live="polite"></p>
+            <div class="project-grid" id="project-grid"></div>
+          </div>
+
+          <div class="project-list" hidden>
             <article class="project-card project-viara" data-project-color="viara">
               <div class="project-topline">
                 <span class="project-number">01</span>
