@@ -65,7 +65,7 @@ if (
 }
 
 function applyProjectColors(theme) {
-  document.querySelectorAll("[data-project-color]").forEach((card) => {
+  document.querySelectorAll(".project-list [data-project-color]").forEach((card) => {
     const project = projectColors[card.dataset.projectColor];
 
     if (!project) {
@@ -216,15 +216,17 @@ const projects = [
   {
     id: "viara",
     slug: "viara",
+    brand: "viara",
     name: "Viara",
     tagline: "AI-Powered Personal Finance Assistant",
-    description: "A personal finance concept exploring savings, spending guidance and clearer money habits for young people.",
+    description: "A live personal finance product exploring clearer saving and spending habits for young people.",
     industry: { id: "fintech", name: "FinTech" },
     engineering: ["fullstack", "backend", "ai", "database"],
     technologies: ["Python", "Django", "PostgreSQL", "React", "AI / LLMs"],
-    status: "in-development",
+    status: "live",
     featured: true,
     links: {
+      live: "https://viara-finance-finance.pxxl.pro/",
       github: "https://github.com/adebayoabdullahibuilds-stack/Viara",
       caseStudy: "/projects/viara",
     },
@@ -244,6 +246,7 @@ const projects = [
   {
     id: "dwellsafe",
     slug: "dwellsafe",
+    brand: "dwellsafe",
     name: "DwellSafe",
     tagline: "Transparent Rental Discovery",
     description: "A rental discovery demo for Nigeria with clear listing details, location and rent filters, and transparent verification states.",
@@ -268,8 +271,35 @@ const projects = [
     outcomes: "The MVP demonstrates the product direction and transparent listing UX. The public demo uses fictional sample listings and is not a production property-verification service.",
   },
   {
+    id: "inventra",
+    slug: "inventra",
+    brand: "inventra",
+    name: "Inventra",
+    tagline: "Smarter Inventory. Better Business.",
+    description: "A Windows inventory management system with a PySide6 desktop foundation, a SQLite-backed dashboard, and a read-only mobile PWA.",
+    industry: { id: "enterprise", name: "Business Operations" },
+    engineering: ["desktop", "database", "pwa"],
+    technologies: ["Python", "PySide6", "SQLite", "React", "TypeScript"],
+    status: "in-development",
+    featured: true,
+    links: {
+      github: "https://github.com/adebayoabdullahibuilds-stack/Inventra",
+    },
+    problem: "Small and medium businesses need a practical way to track inventory and understand stock activity.",
+    solution: "Inventra provides a local-first desktop foundation with a SQLite-backed dashboard and a read-only mobile view; core business workflows remain in development.",
+    features: ["SQLite-backed inventory data", "Database-driven dashboard", "Windows desktop application shell", "Read-only responsive mobile dashboard"],
+    engineeringNotes: {
+      architecture: "The application uses a Python and PySide6 desktop shell with SQLite persistence and a separate read-only React/TypeScript mobile dashboard.",
+      database: "SQLite schema migrations, repository adapters, and database integration tests provide the persistence foundation.",
+      frontend: "The mobile PWA presents dashboard data through a token-protected local development API and does not write or cache inventory data.",
+    },
+    challenges: "The product distinguishes implemented foundations from planned inventory workflows; stock posting, sales, valuation, and reporting are not represented as complete.",
+    outcomes: "The current phase provides the desktop application foundation, database-backed dashboard, and read-only mobile viewing experience.",
+  },
+  {
     id: "opon-imo-okoh",
     slug: "opon-imo-okoh",
+    brand: "opon",
     name: "Ọ̀pọ́n Ìmọ̀ Ọ̀kọ̀",
     tagline: "Agricultural Intelligence for Smallholder Farmers",
     description: "An agricultural intelligence concept for accessible, AI-assisted support in Yoruba-speaking communities.",
@@ -300,6 +330,7 @@ const engineeringLabel = (id) =>
 
 const statusLabel = (status) =>
   ({
+    live: "Live",
     concept: "Concept",
     "in-development": "In Development",
     prototype: "Prototype",
@@ -322,7 +353,7 @@ function projectCard(project, featured = false) {
   ].join("");
 
   return `
-    <article class="project-card ${featured ? "featured-project-card" : "directory-project-card"}">
+    <article class="project-card ${featured ? "featured-project-card" : "directory-project-card"}" data-project-color="${project.brand}">
       <div class="project-card-head">
         <span class="industry-badge">${project.industry.name}</span>
         <span class="project-status-label">${statusLabel(project.status)}</span>

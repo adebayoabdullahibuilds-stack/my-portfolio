@@ -2542,7 +2542,204 @@ p {
 }
 
 .directory-project-card {
-  min-height: 380px;
+  min-height: 390px;
+}
+
+.project-card[data-project-color] {
+  --project-primary: #25245b;
+  --project-label: #25245b;
+  --project-accent: #7165d9;
+  --project-surface: color-mix(in srgb, #7165d9 5%, var(--paper));
+  --project-hover-surface: color-mix(in srgb, #7165d9 9%, var(--paper));
+  --project-border: color-mix(in srgb, #7165d9 28%, var(--border-soft));
+  --project-button: #25245b;
+  --project-button-text: #ffffff;
+  min-height: 390px;
+  padding: 22px;
+  border: 1px solid var(--project-border);
+  border-radius: 4px;
+  background: var(--project-surface);
+  box-shadow:
+    inset 3px 0 0 var(--project-accent),
+    0 12px 30px rgb(29 33 30 / 4%);
+  transition:
+    border-color var(--motion-card) var(--motion-ease-out),
+    background-color var(--motion-card) var(--motion-ease-out),
+    box-shadow var(--motion-card) var(--motion-ease-out),
+    transform var(--motion-card) var(--motion-ease-out);
+}
+
+.project-card[data-project-color="dwellsafe"] {
+  --project-primary: #104c38;
+  --project-label: #104c38;
+  --project-accent: #165f45;
+  --project-surface: color-mix(in srgb, #eaf3ee 72%, var(--paper));
+  --project-hover-surface: color-mix(in srgb, #eaf3ee 92%, var(--paper));
+  --project-border: color-mix(in srgb, #165f45 28%, var(--border-soft));
+  --project-button: #104c38;
+}
+
+.project-card[data-project-color="inventra"] {
+  --project-primary: #173b32;
+  --project-label: #173b32;
+  --project-accent: #28634f;
+  --project-surface: color-mix(in srgb, #e5f0e9 74%, var(--paper));
+  --project-hover-surface: color-mix(in srgb, #e5f0e9 94%, var(--paper));
+  --project-border: color-mix(in srgb, #28634f 28%, var(--border-soft));
+  --project-button: #173b32;
+}
+
+.project-card[data-project-color="opon"] {
+  --project-primary: #9c542b;
+  --project-label: #9c542b;
+  --project-accent: #d99a55;
+  --project-surface: color-mix(in srgb, #f7ebdd 72%, var(--paper));
+  --project-hover-surface: color-mix(in srgb, #f7ebdd 92%, var(--paper));
+  --project-border: color-mix(in srgb, #9c542b 28%, var(--border-soft));
+  --project-button: #9c542b;
+}
+
+:root[data-theme="dark"] .project-card[data-project-color="viara"] {
+  --project-primary: #c6c1ff;
+  --project-label: #c6c1ff;
+  --project-accent: #a59cff;
+  --project-surface: color-mix(in srgb, #7165d9 12%, var(--paper));
+  --project-hover-surface: color-mix(in srgb, #7165d9 19%, var(--paper));
+  --project-border: color-mix(in srgb, #a59cff 38%, var(--border-soft));
+  --project-button: #8177e8;
+  --project-button-text: #171a18;
+}
+
+:root[data-theme="dark"] .project-card[data-project-color="dwellsafe"] {
+  --project-primary: #a6d8ba;
+  --project-label: #a6d8ba;
+  --project-accent: #75c694;
+  --project-surface: #253a30;
+  --project-hover-surface: color-mix(in srgb, #75c694 18%, var(--paper));
+  --project-border: color-mix(in srgb, #75c694 42%, var(--border-soft));
+  --project-button: #75c694;
+  --project-button-text: #12251b;
+}
+
+:root[data-theme="dark"] .project-card[data-project-color="inventra"] {
+  --project-primary: #ddf3e8;
+  --project-label: #ddf3e8;
+  --project-accent: #ddf3e8;
+  --project-surface: color-mix(in srgb, #28634f 24%, var(--paper));
+  --project-hover-surface: color-mix(in srgb, #28634f 32%, var(--paper));
+  --project-border: color-mix(in srgb, #ddf3e8 32%, var(--border-soft));
+  --project-button: #28634f;
+}
+
+:root[data-theme="dark"] .project-card[data-project-color="opon"] {
+  --project-primary: #f0bd8c;
+  --project-label: #f0bd8c;
+  --project-accent: #d99a55;
+  --project-surface: color-mix(in srgb, #9c542b 20%, var(--paper));
+  --project-hover-surface: color-mix(in srgb, #9c542b 29%, var(--paper));
+  --project-border: color-mix(in srgb, #d99a55 38%, var(--border-soft));
+  --project-button: #d99a55;
+  --project-button-text: #24180e;
+}
+
+.project-card[data-project-color] h3 {
+  color: var(--project-label);
+}
+
+.project-card[data-project-color] .industry-badge {
+  border-color: color-mix(in srgb, var(--project-accent) 42%, var(--project-border));
+  background: color-mix(in srgb, var(--project-accent) 8%, var(--project-surface));
+  color: var(--project-label);
+}
+
+.project-card[data-project-color] .project-status-label {
+  color: var(--project-label);
+}
+
+.project-card[data-project-color] .project-status-label::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--project-accent);
+  content: "";
+}
+
+.project-card[data-project-color] .classification-label {
+  color: var(--project-label);
+}
+
+.project-card[data-project-color] .engineering-tags span {
+  border-color: color-mix(in srgb, var(--project-accent) 30%, var(--project-border));
+  background: color-mix(in srgb, var(--project-accent) 5%, var(--project-surface));
+}
+
+.project-card[data-project-color] .project-card-actions .project-action {
+  border-color: var(--project-border);
+  color: var(--project-label);
+  background: var(--project-surface);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.project-card[data-project-color] .project-card-actions .project-action--github {
+  border-color: var(--project-button);
+  color: var(--project-button-text);
+  background: var(--project-button);
+}
+
+.project-card[data-project-color] .project-card-actions .project-action:hover,
+.project-card[data-project-color] .project-card-actions .project-action:focus-visible {
+  border-color: var(--project-accent);
+  color: var(--project-label);
+  background: var(--project-hover-surface);
+}
+
+.project-card[data-project-color] .project-card-actions .project-action--github:hover,
+.project-card[data-project-color] .project-card-actions .project-action--github:focus-visible {
+  border-color: var(--project-button);
+  color: var(--project-button-text);
+  background: var(--project-button);
+  filter: brightness(1.08);
+}
+
+.project-card[data-project-color] .project-card-actions .project-action:focus-visible {
+  outline-color: var(--project-label);
+}
+
+.project-card[data-project-color]:focus-within {
+  border-color: var(--project-accent);
+  background: var(--project-hover-surface);
+}
+
+@media (hover: hover) {
+  .project-card[data-project-color]:hover {
+    border-color: var(--project-accent);
+    background: var(--project-hover-surface);
+    box-shadow:
+      inset 3px 0 0 var(--project-accent),
+      0 16px 34px rgb(29 33 30 / 8%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card[data-project-color]:focus-within {
+    transform: translateY(-2px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card[data-project-color]:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card[data-project-color],
+  .project-card[data-project-color] .project-card-actions .project-action {
+    transition: none;
+  }
 }
 
 .project-empty {
