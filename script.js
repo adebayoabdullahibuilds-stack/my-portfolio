@@ -225,6 +225,10 @@ const projects = [
     technologies: ["Python", "Django", "PostgreSQL", "React", "AI / LLMs"],
     status: "live",
     featured: true,
+    preview: {
+      src: "/images/viara-preview.png",
+      alt: "Viara Finance landing page with a sample money dashboard",
+    },
     links: {
       live: "https://viara-finance-finance.pxxl.pro/",
       github: "https://github.com/adebayoabdullahibuilds-stack/Viara",
@@ -255,6 +259,10 @@ const projects = [
     technologies: ["React", "TypeScript", "Marketplace UX"],
     status: "mvp",
     featured: true,
+    preview: {
+      src: "/images/dwellsafe-preview.png",
+      alt: "DwellSafe rental discovery homepage with property search and sample listings",
+    },
     links: {
       live: "https://dwellsafe.pxxl.pro/",
       github: "https://github.com/adebayoabdullahibuilds-stack/DwellSafe.-",
@@ -354,6 +362,7 @@ function projectCard(project, featured = false) {
 
   return `
     <article class="project-card ${featured ? "featured-project-card" : "directory-project-card"}" data-project-color="${project.brand}">
+      ${project.preview ? `<img class="project-card-preview" src="${project.preview.src}" alt="${project.preview.alt}" loading="lazy" decoding="async">` : ""}
       <div class="project-card-head">
         <span class="industry-badge">${project.industry.name}</span>
         <span class="project-status-label">${statusLabel(project.status)}</span>

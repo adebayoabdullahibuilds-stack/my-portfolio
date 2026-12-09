@@ -294,8 +294,27 @@ p {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 25px;
+}
+
+.cv-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cv-download-link svg,
+.about-cv-actions svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1365,6 +1384,64 @@ p {
   text-transform: uppercase;
 }
 
+.about-cv-access {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-mid);
+  border-bottom: 1px solid var(--border-mid);
+}
+
+.about-cv-access h3 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.about-cv-access p {
+  max-width: 330px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.about-cv-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-cv-actions a {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--border-mid);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  text-decoration: none;
+  transition:
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    background var(--motion-fast) ease;
+}
+
+.about-cv-actions a:hover,
+.about-cv-actions a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
 .signoff-rule {
   width: 32px;
   height: 1px;
@@ -1531,6 +1608,20 @@ p {
   color: #bdc0b8;
   font-size: 12px;
   line-height: 1.8;
+}
+
+.contact-email {
+  margin: -8px 0 14px;
+  font-style: normal;
+  user-select: text;
+}
+
+.contact-email a {
+  color: var(--footer-text);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-decoration-color: #d68a70;
+  text-underline-offset: 4px;
 }
 
 .button-light {
@@ -2092,6 +2183,19 @@ p {
     font-size: 11px;
   }
 
+  .about-cv-access {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-cv-actions {
+    width: 100%;
+  }
+
+  .about-cv-actions a {
+    flex: 1;
+  }
+
   .toolkit-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2317,6 +2421,16 @@ p {
 
 .project-card {
   min-width: 0;
+}
+
+.project-card-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  object-fit: cover;
+  object-position: center;
 }
 
 .featured-project-card,
