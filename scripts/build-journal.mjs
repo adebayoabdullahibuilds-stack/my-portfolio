@@ -155,6 +155,17 @@ function baseHead({ title, description, canonical, socialType = "website", artic
   const descriptionMeta = escapeAttribute(description);
   const titleMeta = escapeAttribute(title);
   const canonicalUrl = escapeAttribute(canonical);
+  const personJsonLd = `
+    <script type="application/ld+json">
+      ${JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Adebayo Abdullahi",
+        url: DOMAIN,
+        jobTitle: "Software Engineer & Product Builder",
+        description: "A Software Engineer and Product Builder exploring backend engineering, system design, AI-powered applications and the engineering decisions behind practical software products.",
+      })}
+    </script>`;
   const articleJsonLd = article ? `
     <script type="application/ld+json">
       ${JSON.stringify({
@@ -189,6 +200,7 @@ function baseHead({ title, description, canonical, socialType = "website", artic
     <meta name="twitter:title" content="${titleMeta}">
     <meta name="twitter:description" content="${descriptionMeta}">
     ${article?.coverImage ? `<meta name="twitter:image" content="${escapeAttribute(DOMAIN + article.coverImage)}">` : ""}
+    ${personJsonLd}
     ${articleJsonLd}`;
 }
 
@@ -299,8 +311,8 @@ function indexTemplate(articles) {
     </div>`;
 
   const head = baseHead({
-    title: "Engineering Journal — Adebayo Abdullahi",
-    description: "Notes on building, understanding and documenting software engineering work.",
+    title: "Engineering Journal | Adebayo Abdullahi",
+    description: "Notes on backend engineering, system design, AI-powered applications and the decisions behind practical software products.",
     canonical: `${DOMAIN}/journal/`,
   });
   const body = `<main id="main" class="journal-main page-wrap">
@@ -310,6 +322,9 @@ function indexTemplate(articles) {
         <h1>Building. Understanding.<br><span>Documenting.</span></h1>
         <p class="journal-index-intro">A practical record of software engineering decisions, experiments, lessons and systems.</p>
       </header>
+      <aside class="journal-author" aria-label="Journal author">
+        <p>Adebayo Abdullahi is a Software Engineer and Product Builder exploring backend engineering, system design, AI-powered applications and the engineering decisions behind practical software products.</p>
+      </aside>
       ${featuredHtml}
       ${listingHtml}
     </main>`;
@@ -345,6 +360,9 @@ async function articleTemplate(article) {
           </div>
           ${tagsTemplate(article.tags)}
         </header>
+        <aside class="journal-author" aria-label="Journal author">
+          <p>Adebayo Abdullahi is a Software Engineer and Product Builder exploring backend engineering, system design, AI-powered applications and the engineering decisions behind practical software products.</p>
+        </aside>
         ${article.coverImage ? `<figure class="journal-cover"><img src="${escapeAttribute(article.coverImage)}" alt="${escapeAttribute(article.coverAlt)}" loading="eager" decoding="async"></figure>` : ""}
         <div class="journal-content">${bodyHtml}</div>
         <a class="journal-back journal-article-back" href="/journal/">← Back to Engineering Journal</a>

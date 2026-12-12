@@ -41,6 +41,20 @@
   line-height: 1.6;
 }
 
+.journal-author {
+  max-width: 720px;
+  margin: 28px 0;
+  padding: 18px 20px;
+  border-left: 2px solid var(--accent);
+  color: var(--text-secondary);
+  background: var(--paper-deep);
+}
+
+.journal-author p {
+  margin: 0;
+  line-height: 1.65;
+}
+
 .journal-featured {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.75fr);

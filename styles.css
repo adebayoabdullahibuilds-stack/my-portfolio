@@ -292,6 +292,14 @@ p {
   line-height: 1.8;
 }
 
+.hero-description {
+  max-width: 440px;
+  margin: -10px 0 30px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2310,6 +2318,7 @@ p {
 
 :root[data-theme="dark"] .primary-nav a,
 :root[data-theme="dark"] .hero-intro,
+:root[data-theme="dark"] .hero-description,
 :root[data-theme="dark"] .section-aside,
 :root[data-theme="dark"] .project-summary,
 :root[data-theme="dark"] .project-bottom > p,
