@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adebayoabdullahi.pxxlspace.cv/sitemap.xml
+Sitemap: https://adebayoabdullahi.site/sitemap.xml
