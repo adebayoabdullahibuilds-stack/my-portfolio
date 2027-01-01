@@ -289,7 +289,7 @@ const projects = [
     engineering: ["desktop", "database", "pwa"],
     technologies: ["Python", "PySide6", "SQLite", "React", "TypeScript"],
     status: "in-development",
-    featured: true,
+    featured: false,
     links: {
       github: "https://github.com/adebayoabdullahibuilds-stack/Inventra",
     },
@@ -315,7 +315,7 @@ const projects = [
     engineering: ["backend", "ai", "cloud", "api"],
     technologies: ["Python", "FastAPI", "Firebase", "Firestore", "Google Cloud"],
     status: "prototype",
-    featured: true,
+    featured: false,
     links: {
       caseStudy: "/projects/opon-imo-okoh",
     },
@@ -359,6 +359,15 @@ function projectCard(project, featured = false) {
       ? `<a class="project-action" href="${project.links.caseStudy}">Case Study <span aria-hidden="true">↗</span></a>`
       : "",
   ].join("");
+  const engineeringNote = project.engineeringNotes
+    ? Object.entries(project.engineeringNotes)
+        .slice(0, 2)
+        .map(([key, text]) => {
+          const label = key.charAt(0).toUpperCase() + key.slice(1);
+          return `<p><strong>${label}:</strong> ${text}</p>`;
+        })
+        .join("")
+    : "";
 
   return `
     <article class="project-card ${featured ? "featured-project-card" : "directory-project-card"}" data-project-color="${project.brand}">
@@ -379,6 +388,7 @@ function projectCard(project, featured = false) {
         <p>${project.technologies.join(" · ")}</p>
       </div>
       ${links ? `<div class="project-card-actions">${links}</div>` : ""}
+      ${engineeringNote ? `<details class="project-engineering-notes"><summary>Engineering and scope notes</summary><div>${engineeringNote}</div></details>` : ""}
     </article>`;
 }
 
