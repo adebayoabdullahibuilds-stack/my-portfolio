@@ -1,0 +1,50 @@
+---
+slug: schema-boundaries
+title: "Why schema boundaries outlive framework choices"
+excerpt: "Designing durable relational data models and explicit service contracts so product teams can evolve interfaces or add AI layers without rewriting core state."
+publishedAt: 2026-12-12
+updatedAt: 2026-12-12
+draft: false
+featured: true
+tags:
+  - Architecture
+  - System Design
+  - Engineering
+canonical: https://adebayoabdullahi.pxxlspace.cv/journal/schema-boundaries/
+---
+
+## Separating state from presentation
+
+Frontend frameworks and language model APIs change faster than core business rules. When domain state leaks into components or prompt templates, every interface refresh becomes a risky migration.
+
+Anchoring core invariants in relational schemas and typed service boundaries keeps the source of truth predictable regardless of which client consumes it.
+
+> Treat relational tables and domain services as the permanent contract. Treat web views, mobile companions and AI summaries as replaceable consumers.
+
+## Explicit service contracts in practice
+
+A small, well-typed read boundary prevents callers from depending on raw ORM internals and makes automated testing straightforward.
+
+```python
+def fetch_verified_summary(account_id: int, days: int = 30) -> dict:
+    entries = LedgerEntry.objects.filter(
+        account_id=account_id,
+        recorded_at__gte=timezone.now() - timedelta(days=days),
+    )
+    totals = entries.values("category").annotate(
+        total=Sum("amount")
+    )
+    return {
+        "window_days": days,
+        "categories": list(totals),
+        "source": "relational_schema",
+    }
+```
+
+## Keeping compute deterministic
+
+Placing aggregation and validation upstream of presentation ensures tables, exports and optional AI summaries agree on the same numbers.
+
+## Long-term maintainability
+
+Clear boundaries reduce coupling across the stack, making it easier for small teams to ship updates without breaking existing workflows.

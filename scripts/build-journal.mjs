@@ -114,9 +114,8 @@ function rehypeShiki() {
         tagName: "code",
         properties: {
           className: ["journal-code"],
-          dangerouslySetInnerHTML: { __html: highlightedCode || escapeHtml(source) },
         },
-        children: [],
+        children: [{ type: "text", value: source }],
       }];
       return;
     }
@@ -331,11 +330,46 @@ function indexTemplate(articles) {
   return documentTemplate({ head, body });
 }
 
-async function articleTemplate(article) {
+async function articleTemplate(article, articles) {
   const bodyHtml = await renderArticleBody(article);
   const updated = article.updatedAt !== article.publishedAt
     ? `<span>Updated <time datetime="${article.updatedAt}">${formatDate(article.updatedAt)}</time></span>`
     : "";
+  const category = article.tags?.[0] || "Engineering";
+  const readTime = Math.max(
+    2,
+    Math.ceil(article.content.split(/\s+/).filter(Boolean).length / 220)
+  );
+  const headings = Array.from(article.content.matchAll(/^#{2,3}\s+(.+)$/gm))
+    .map((match) => {
+      const label = match[1].replace(/[*_`]/g, "").trim();
+      const id = label
+        .toLowerCase()
+        .replace(/<[^>]*>/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      return { id, label };
+    });
+  const tocHtml = headings.length
+    ? headings.map((heading) => `<a class="journal-toc-link" href="#${heading.id}" data-heading-id="${heading.id}">${escapeHtml(heading.label)}</a>`).join("")
+    : `<a class="journal-toc-link" href="#article-body" data-heading-id="article-body">Article overview</a>`;
+  const related = articles
+    .filter((candidate) => candidate.slug !== article.slug)
+    .slice(0, 3);
+  const relatedHtml = related.length
+    ? related.map((candidate) => {
+        const type = candidate.tags?.[0] || "Engineering";
+        return `<a class="journal-continue-card" href="/journal/${encodeURIComponent(candidate.slug)}/">
+          <span>${escapeHtml(type)}</span>
+          <h3>${escapeHtml(candidate.title)}</h3>
+          <small>${escapeHtml(candidate.tags?.includes("Project Notes") ? "Browse projects" : "Read essay")} <i aria-hidden="true">↗</i></small>
+        </a>`;
+      }).join("")
+    : `<a class="journal-continue-card" href="/journal/">
+        <span>Journal archive</span>
+        <h3>Explore engineering notes and project stories</h3>
+        <small>View journal <i aria-hidden="true">↗</i></small>
+      </a>`;
   const head = baseHead({
     title: `${article.title} — Engineering Journal`,
     description: article.excerpt,
@@ -343,29 +377,64 @@ async function articleTemplate(article) {
     socialType: "article",
     article,
   });
-  const body = `<main id="main" class="journal-main">
-      <article class="journal-article page-wrap">
-        <nav class="journal-breadcrumb" aria-label="Breadcrumb">
-          <a href="/journal/">Engineering Journal</a>
-          <span aria-hidden="true">/</span>
-          <span>${escapeHtml(article.title)}</span>
-        </nav>
-        <header class="journal-article-header">
-          <p class="eyebrow">Engineering Journal</p>
-          <h1>${escapeHtml(article.title)}</h1>
-          <p class="journal-article-excerpt">${escapeHtml(article.excerpt)}</p>
-          <div class="journal-article-meta">
-            <time datetime="${article.publishedAt}">${formatDate(article.publishedAt)}</time>
-            ${updated}
+  const body = `<div class="journal-reading-progress" aria-hidden="true"><span id="journal-reading-progress"></span></div>
+    <main id="main" class="journal-main journal-article-main">
+      <article class="journal-article">
+        <header class="journal-article-masthead page-wrap">
+          <div class="journal-article-topline">
+            <nav class="journal-breadcrumb" aria-label="Breadcrumb">
+              <a href="/journal/">Journal</a>
+              <span aria-hidden="true">/</span>
+              <span>${escapeHtml(category)}</span>
+            </nav>
+            <div class="journal-article-tools" aria-label="Article tools">
+              <button class="journal-copy-button" type="button" data-copy-link>Copy essay link</button>
+              <a class="journal-index-button" href="/journal/">All essays</a>
+            </div>
           </div>
-          ${tagsTemplate(article.tags)}
+          <div class="journal-article-heading">
+            <h1>${escapeHtml(article.title)}</h1>
+            <p>${escapeHtml(article.excerpt)}</p>
+          </div>
+          <dl class="journal-article-ledger">
+            <div><dt>Author</dt><dd>Adebayo Abdullahi</dd></div>
+            <div><dt>Published</dt><dd><time datetime="${article.publishedAt}">${formatDate(article.publishedAt)}</time></dd></div>
+            <div><dt>Reading time</dt><dd>${readTime} min read</dd></div>
+            <div><dt>Scope</dt><dd>${escapeHtml(category)}</dd></div>
+          </dl>
         </header>
-        <aside class="journal-author" aria-label="Journal author">
-          <p>Adebayo Abdullahi is a Software Engineer and Product Builder exploring backend engineering, system design, AI-powered applications and the engineering decisions behind practical software products.</p>
-        </aside>
-        ${article.coverImage ? `<figure class="journal-cover"><img src="${escapeAttribute(article.coverImage)}" alt="${escapeAttribute(article.coverAlt)}" loading="eager" decoding="async"></figure>` : ""}
-        <div class="journal-content">${bodyHtml}</div>
-        <a class="journal-back journal-article-back" href="/journal/">← Back to Engineering Journal</a>
+        <div class="journal-article-grid page-wrap">
+          <aside class="journal-article-sidebar" aria-label="Article contents">
+            <div class="journal-toc">
+              <h2>Contents</h2>
+              <nav aria-label="Table of contents">${tocHtml}</nav>
+            </div>
+            <div class="journal-sidebar-author">
+              <h2>Journal archive</h2>
+              <p>Browse independent essays or pick a project above.</p>
+              <a href="/journal/">Browse all essays</a>
+            </div>
+          </aside>
+          <div class="journal-article-body" id="article-body">
+            ${article.coverImage ? `<figure class="journal-cover"><img src="${escapeAttribute(article.coverImage)}" alt="${escapeAttribute(article.coverAlt)}" loading="eager" decoding="async"></figure>` : ""}
+            <div class="journal-content">${bodyHtml}</div>
+            <div class="journal-author-card">
+              ${article.coverImage ? `<img src="${escapeAttribute(article.coverImage)}" alt="" loading="lazy" aria-hidden="true">` : `<span class="journal-author-monogram" aria-hidden="true">AA</span>`}
+              <div>
+                <strong>Adebayo Abdullahi</strong>
+                <span>Software Engineer building backend systems and practical product interfaces</span>
+              </div>
+              <a href="/journal/">All essays</a>
+            </div>
+          </div>
+        </div>
+        <section class="journal-continue page-wrap" aria-labelledby="continue-reading-title">
+          <div class="journal-continue-heading">
+            <h2 id="continue-reading-title">Continue Reading</h2>
+            <a href="/journal/">View full journal archive</a>
+          </div>
+          <div class="journal-continue-grid">${relatedHtml}</div>
+        </section>
       </article>
     </main>`;
   return documentTemplate({ head, body });
@@ -451,7 +520,7 @@ export async function generateJournal() {
   const articles = loadJournalArticles();
   const articlePages = [];
   for (const article of articles) {
-    articlePages.push({ article, html: await articleTemplate(article) });
+    articlePages.push({ article, html: await articleTemplate(article, articles) });
   }
   return {
     articles,

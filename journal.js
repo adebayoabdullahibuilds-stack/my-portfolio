@@ -70,3 +70,55 @@ document.addEventListener("click", (event) => {
     closeMenu();
   }
 });
+
+const readingProgress = document.querySelector("#journal-reading-progress");
+const articleBody = document.querySelector("#article-body");
+
+function updateReadingProgress() {
+  if (!readingProgress) return;
+  const start = articleBody?.getBoundingClientRect().top + window.scrollY - 120 || 0;
+  const end = articleBody
+    ? start + articleBody.offsetHeight - window.innerHeight + 120
+    : document.documentElement.scrollHeight - window.innerHeight;
+  const position = window.scrollY;
+  const progress = end > start
+    ? Math.min(100, Math.max(0, ((position - start) / (end - start)) * 100))
+    : 0;
+  readingProgress.style.width = `${progress}%`;
+}
+
+window.addEventListener("scroll", updateReadingProgress, { passive: true });
+window.addEventListener("resize", updateReadingProgress);
+updateReadingProgress();
+
+const tocLinks = Array.from(document.querySelectorAll(".journal-toc-link"));
+const headingLinks = tocLinks
+  .map((link) => document.getElementById(link.dataset.headingId))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window && headingLinks.length) {
+  const headingObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!visible) return;
+      tocLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.headingId === visible.target.id);
+      });
+    },
+    { rootMargin: "-100px 0px -70% 0px", threshold: 0 }
+  );
+  headingLinks.forEach((heading) => headingObserver.observe(heading));
+}
+
+document.querySelector("[data-copy-link]")?.addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    button.textContent = "Link copied";
+    window.setTimeout(() => { button.textContent = "Copy essay link"; }, 1600);
+  } catch {
+    button.textContent = "Copy unavailable";
+  }
+});
